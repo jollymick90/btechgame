@@ -1,17 +1,25 @@
 <script lang="ts">
-	import { T } from '@threlte/core';
-	import { OrbitControls } from '@threlte/extras';
+	import { T, useTask } from '@threlte/core';
 	import Player from '$lib/game/components/Player.svelte';
 	import NPC from '$lib/game/components/NPC.svelte';
 	import Walls from '../components/Walls.svelte';
+	import type { PerspectiveCamera } from 'three';
+
+	const FOLLOW_OFFSET = { x: 0, y: 12, z: 10 };
 
 	let player = $state<Player | undefined>(undefined);
+	let camera = $state<PerspectiveCamera | undefined>(undefined);
 	const getPlayerPos = () => player?.getPosition() ?? { x: 0, z: 0 };
+
+	useTask(() => {
+		if (!camera || !player) return;
+		const p = player.getPosition();
+		camera.position.set(p.x + FOLLOW_OFFSET.x, FOLLOW_OFFSET.y, p.z + FOLLOW_OFFSET.z);
+		camera.lookAt(p.x, 0, p.z);
+	});
 </script>
 
-<T.PerspectiveCamera makeDefault position={[6, 8, 10]} fov={50}>
-	<OrbitControls target={[0, 0, 0]} enablePan={false} />
-</T.PerspectiveCamera>
+<T.PerspectiveCamera makeDefault bind:ref={camera} position={[6, 8, 10]} fov={50} />
 
 <T.AmbientLight intensity={0.4} />
 <T.DirectionalLight position={[5, 10, 5]} intensity={1} castShadow />
