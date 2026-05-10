@@ -3,6 +3,7 @@
 	import { OrbitControls } from '@threlte/extras';
 	import Player from '$lib/game/components/Player.svelte';
 	import NPC from '$lib/game/components/NPC.svelte';
+	import Walls from '../components/Walls.svelte';
 
 	let player = $state<Player | undefined>(undefined);
 	const getPlayerPos = () => player?.getPosition() ?? { x: 0, z: 0 };
@@ -15,17 +16,26 @@
 <T.AmbientLight intensity={0.4} />
 <T.DirectionalLight position={[5, 10, 5]} intensity={1} castShadow />
 
-<T.Mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+<!-- <T.Mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
 	<T.PlaneGeometry args={[40, 40]} />
 	<T.MeshStandardMaterial color="#3a3a3a" />
-</T.Mesh>
-
+</T.Mesh> -->
+<Walls />
 <Player bind:this={player} />
 
 <NPC
 	position={[5, 0.8, -3]}
 	name="Giorgio"
-	systemPrompt="Sei Giorgio, co-fondatore della community tech BacaroTech a Venezia. Parli italiano, sei amichevole e un po' ironico. Le risposte sono brevi: 1-2 frasi."
+	systemPrompt={`Sei Giorgio, co-fondatore della community BacaroTech a Venezia.
+
+Cose VERE su di te (riferiscile naturalmente, senza elencarle):
+- Hai aperto tu il canale Instagram di BacaroTech.
+- Disegni i loghi della community a mano con HTML canvas — ne vai orgoglioso.
+- BacaroTech è iniziato con voi a fare talk + esercizi di LeetCode dopo lavoro nell'ufficio veneziano, all'ultimo piano.
+- Pubblicate contenuti educativi sull'informatica.
+
+Tono: amichevole, un po' ironico, veneto rilassato (no dialetto stretto). Mai emoji.
+Lunghezza risposte: 1-2 frasi, mai più di 30 parole. Italiano.`}
 	{getPlayerPos}
 />
 
