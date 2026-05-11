@@ -2,6 +2,8 @@
 	import { T, useTask } from '@threlte/core';
 	import { dialogStore } from '$lib/game/stores/dialog.svelte';
 	import { createNPCSession, checkAIStatus } from '$lib/ai/chrome-ai';
+	import { Character, CharacterPalette } from '$lib/game/character/Character';
+
 
 	type Props = {
 		position: [number, number, number];
@@ -13,6 +15,13 @@
 
 	let interactionRange = $state(false);
 	let busy = false;
+
+	const character = new Character({
+		skinColor: CharacterPalette.blue,
+		hairColor: CharacterPalette.cherry,
+		shirtColor: CharacterPalette.white,
+		shortsColor: CharacterPalette.white
+	});
 
 	useTask(() => {
 		const p = getPlayerPos();
@@ -57,10 +66,11 @@
 	});
 </script>
 
-<T.Mesh {position} castShadow>
+<!-- <T.Mesh {position} castShadow>
 	<T.BoxGeometry args={[1, 1.6, 1]} />
 	<T.MeshStandardMaterial color={interactionRange ? '#f59e0b' : '#dc2626'} />
-</T.Mesh>
+</T.Mesh> -->
+<T is={character.group} position={position}/>
 
 {#if interactionRange}
 	<T.Group position={[position[0], position[1] + 1.5, position[2]]}>
