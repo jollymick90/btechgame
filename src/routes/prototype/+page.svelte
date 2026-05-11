@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { Canvas } from '@threlte/core';
-	import PrototypeScene from '$lib/game/scenes/PrototypeScene.svelte';
+	import GameWorld from '$lib/game/scenes/GameWorld.svelte';
 	import DialogBox from '$lib/ui/DialogBox.svelte';
+	import FadeOverlay from '$lib/ui/FadeOverlay.svelte';
 	import { onMount } from 'svelte';
 	import { checkAIStatus, type AIStatus } from '$lib/ai/chrome-ai';
 
@@ -26,10 +27,11 @@
 
 <div class="canvas">
 	<Canvas>
-		<PrototypeScene />
+		<GameWorld />
 	</Canvas>
 </div>
 
+<FadeOverlay />
 <DialogBox />
 
 <style>

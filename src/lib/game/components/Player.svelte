@@ -2,6 +2,7 @@
 	import { T, useTask } from '@threlte/core';
 	import { onDestroy } from 'svelte';
 	import { Character, CharacterPalette } from '$lib/game/character/Character';
+	import { gameStore } from '$lib/game/stores/game.svelte';
 
 	const SPEED = 4;
 
@@ -12,7 +13,11 @@
 		shortsColor: CharacterPalette.olive,
 	});
 
-	let position = $state({ x: 0, z: 0 });
+	function initialPosition() {
+		void gameStore;
+		return { x: 0, z: 0 };
+	}
+	let position = $state(initialPosition());
 	const keys = new Set<string>();
 
 	$effect(() => {
