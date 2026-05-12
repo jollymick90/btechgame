@@ -21,8 +21,39 @@ function createGameStore() {
 		},
 		// TODO Step 1 — Michele
 		async requestTransition(toRoom: RoomId, toSpawn: string) {
+
 			// vedi Task 1 nel plan: docs/superpowers/plans/2026-05-11-multi-room-system.md
-			// 3 tradeoff da considerare (race, stessa stanza, ordine update)
+			
+			
+			// Check
+			if (state.isTransitioning) {
+				console.warn("you are transitioning");
+				return;
+			}
+			
+			if (toRoom === state.currentRoom) {
+				console.warn("you are in the same room");
+				return;
+			}
+			// 1. Far partire il fade nero (impostare `isTransitioning = true`).
+			state.isTransitioning = true;
+			
+			// 2. Aspettare `FADE_MS` millisecondi.
+			await new Promise((r) => setTimeout(r, FADE_MS));
+			
+			// 3. Cambiare `currentRoom` e `pendingSpawn`.
+			state = {
+				...state,
+				currentRoom: toRoom,
+				pendingSpawn: toSpawn
+			}
+			
+			// 4. Aspettare un altro `FADE_MS` (cosicché si veda anche il fade-from-black).
+			await new Promise((r) => setTimeout(r, FADE_MS));
+			
+			// 5. Tornare giocabile (`isTransitioning = false`).
+			state.isTransitioning = false;
+
 			void toRoom;
 			void toSpawn;
 		}
