@@ -1,6 +1,8 @@
-# sv
+# 🍷 BacaroTech Game
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Piccolo videogioco web stile Pokémon Game Boy sulla community **BacaroTech**. È un side project per imparare **Three.js** e lo sviluppo di videogiochi, costruito con SvelteKit + Threlte. Vedi [`ROADMAP.md`](./ROADMAP.md) per stato e obiettivi.
+
+Stack: SvelteKit (Svelte 5 runes) · Threlte v8 / Three.js · TypeScript · Chrome Built-in AI (con fallback).
 
 ## Creating a project
 

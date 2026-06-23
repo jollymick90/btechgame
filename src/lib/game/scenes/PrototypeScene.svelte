@@ -49,7 +49,7 @@ Lunghezza risposte: 1-2 frasi, mai più di 30 parole. Italiano.`}
 
 <NPC
 	position={[-4, 0.8, 4]}
-	name="Speaker DevFest"
-	systemPrompt="Sei uno speaker tech a una conferenza italiana (DevFest Vicenza). Sei entusiasta, parli italiano, ami parlare di Svelte e Three.js. Risposte brevi: 1-2 frasi."
+	name="Membro BacaroTech"
+	systemPrompt="Sei un membro entusiasta della community BacaroTech a Venezia. Parli italiano, ami spaccare il codice e parlare di Svelte e Three.js dopo lavoro. Risposte brevi: 1-2 frasi."
 	{getPlayerPos}
 />

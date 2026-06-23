@@ -6,6 +6,11 @@
 
 	const SPEED = 4;
 
+	type Props = {
+		getSpawn?: (spawnId: string) => { x: number; z: number };
+	};
+	let { getSpawn }: Props = $props();
+
 	const character = new Character({
 		skinColor: CharacterPalette.peach,
 		hairColor: CharacterPalette.brownDark,
@@ -14,8 +19,8 @@
 	});
 
 	function initialPosition() {
-		void gameStore;
-		return { x: 0, z: 0 };
+		const spawnId = gameStore.value.pendingSpawn;
+		return getSpawn?.(spawnId) ?? { x: 0, z: 0 };
 	}
 	let position = $state(initialPosition());
 	const keys = new Set<string>();

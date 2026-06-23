@@ -1,6 +1,6 @@
 # Narrative Bible — BacaroTech Game
 
-> Documento di lavoro per il videogioco BacaroTech (talk DevFest Vicenza 6 giu 2026, release dello stesso giorno).
+> Documento di lavoro per il videogioco BacaroTech — piccolo side project per imparare Three.js e lo sviluppo di videogiochi.
 > Cinque liste, niente prosa. Si compila iterativamente.
 >
 > Convenzione: `TODO` = da riempire. `?` = ipotesi mia, da confermare/correggere.
@@ -18,7 +18,7 @@
 - 2024 — TODO: primo evento ufficiale / prima trasferta come gruppo
 - 2025 — TODO: un momento di crisi/dubbio (anche minore — "quasi mollavamo")
 - 2025 — TODO: una vittoria di gruppo (numero, ospite, qualcosa di pubblico)
-- 2026 — Talk DevFest Vicenza (6 giugno) — `il finale del gioco coincide con questo momento`
+- TODO: un momento "finale" del gruppo a cui far coincidere il finale del gioco
 - TODO: 2-4 momenti aggiuntivi (es. quando avete deciso il nome "BacaroTech"?)
 
 ---
@@ -50,8 +50,8 @@
 | Edificio uffici (Venezia, palazzo a più piani) | "The Origin" — overworld principale | Talk + LeetCode all'**ultimo piano**. Salire i piani = camminare nella memoria. NPC = co-fondatori e primi membri |
 | Tragitto Ufficio → Stazione | Scena lineare, side-scrolling o on-rails | Dopo gli eventi, Michele accompagna Giorgio alla stazione. Dialoghi pittore: visioni di BacaroTech, idee, dubbi. Forse un piccolo "minigioco passo-passo" |
 | Bacaro/bar di riferimento (TODO: nome) | Hub sociale | TODO: cosa il giocatore può fare/vedere qui |
-| DevFest Vicenza (6 giu 2026) | Scena finale, meta-narrativa | "Domani esplodiamo come gruppo" — chiusura del gioco |
-| DevFest Vienna (TODO: data) | Tappa intermedia | Possibile scena del viaggio in treno (M3, scena 3D) |
+| TODO: evento/momento "grande" del gruppo | Scena finale, meta-narrativa | "Domani esplodiamo come gruppo" — chiusura del gioco |
+| TODO: trasferta del gruppo | Tappa intermedia | Possibile scena del viaggio in treno (M3, scena 3D) |
 | Sfogatoio DonQ (easter egg) | Stanza nascosta dietro un quadro | 4 frasi tossiche scriptate (no AI), cartello donchisciottesco di disclaimer |
 
 ---
@@ -84,7 +84,7 @@
 **Sotto-toni che propongo (da confermare):**
 - **Nostalgico** sull'origin story 2023 (color caldi, texture pixel art tipo Game Boy giallo-verde).
 - **Satirico** nello Sfogatoio DonQ (nero/rosso, suoni di vento, dialoghi punzecchianti).
-- **Celebrativo-malinconico** nel finale al DevFest Vicenza (la festa che è anche un congedo — il gioco "finisce" lì perché lì il gruppo "esplode").
+- **Celebrativo-malinconico** nel finale (la festa che è anche un congedo — il gioco "finisce" nel momento in cui il gruppo "esplode").
 - TODO: una frase guida tua, in prima persona, che metti tra virgolette qui sotto.
 
 > *"TODO: la frase guida del gioco, scritta da Michele in 1-2 righe."*
@@ -95,4 +95,4 @@
 
 - Il documento è untracked (non committato). Diventa committabile quando senti che è "abbastanza" — non serve sia completo.
 - Se una sezione resta vuota, non è un problema: il gioco si può costruire iterativamente con persone/momenti che si aggiungono in corso d'opera.
-- Quando una sezione è abbastanza piena, da lì si tira fuori il **3-5 takeaway** della proposta talk DevFest (quelli specifici, non generici).
+- Quando una sezione è abbastanza piena, da lì si tirano fuori i contenuti concreti del gioco (momenti, NPC, dialoghi) — quelli specifici, non generici.

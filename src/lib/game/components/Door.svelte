@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { T, useTask } from '@threlte/core';
 	import { gameStore } from '$lib/game/stores/game.svelte';
+
 	import type { RoomId } from '$lib/game/rooms/types';
 
 	type Props = {
@@ -30,10 +31,11 @@
 		return () => window.removeEventListener('keydown', onKey);
 	});
 
-	// TODO Step 2 — Michele
 	function onInteract() {
-		// vedi Task 2 nel plan: docs/superpowers/plans/2026-05-11-multi-room-system.md
-		// Chiama gameStore.requestTransition(toRoom, toSpawn) con eventuale cooldown
+		// Guard belt-and-suspenders: requestTransition è già no-op durante un fade,
+		// ma fermarci qui evita pure la chiamata mentre lo schermo è nero.
+		if (gameStore.value.isTransitioning) return;
+		gameStore.requestTransition(toRoom, toSpawn);
 		void label;
 	}
 </script>

@@ -2,8 +2,8 @@
 
 <main>
 	<h1>🍷 BacaroTech Game</h1>
-	<p>Prototipo per il talk DevFest Vicenza 6 giugno 2026.</p>
-	<a href="/prototype">→ Apri il prototipo</a>
+	<p>Un piccolo gioco web sulla community BacaroTech — progetto per imparare Three.js e lo sviluppo di videogiochi.</p>
+	<a href="/prototype">→ Entra nel gioco</a>
 </main>
 
 <style>

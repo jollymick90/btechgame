@@ -491,7 +491,7 @@ Quindi: 2 porte in office (no — solo door A in uscita), 2 porte in corridor (B
 
 - **A — Naming spawn**: chiami lo spawn in office `fromCorridor` (dice da dove vieni) o `mainDoor` (dice dove sei)? Sceglierai una convenzione, scriverla nella mente: "lo spawn dice da dove arrivi". È un atto di **convention building**.
 - **B — Posizionamento porte**: dove metti le porte? Se la stanza è 30×30 e i muri stanno a ±15, posizionare la porta a `[0, 0.05, -14]` la incolla al muro nord. Pensa visivamente: "esci dal lato nord → atterro nella prossima stanza vicino al muro sud".
-- **C — Narrativa NPC**: chi vive in ogni stanza? Office = `Giorgio` (cofondatore) + speaker DevFest. Corridor = forse vuoto o un NPC "guardiano". Sfogatoio = uno o due archetipi DonQ-mulino (vedi ROADMAP M2). Hai libertà piena qui — è la tua storia.
+- **C — Narrativa NPC**: chi vive in ogni stanza? Office = `Giorgio` (cofondatore) + un membro BacaroTech. Corridor = forse vuoto o un NPC "custode". Sfogatoio = uno o due archetipi DonQ-mulino (vedi ROADMAP M2). Hai libertà piena qui — è la tua storia.
 
 - [ ] **Step 4.2: `OfficeRoom.svelte` — definisci SPAWNS + contenuto**
 

@@ -9,9 +9,16 @@
 		size?: number;
 		wallColor?: string;
 		floorColor?: string;
+		getSpawn?: (spawnId: string) => { x: number; z: number };
 		children: Snippet<[{ getPlayerPos: () => { x: number; z: number } }]>;
 	};
-	let { size = 30, wallColor = '#8b6f47', floorColor = '#006f47', children }: Props = $props();
+	let {
+		size = 30,
+		wallColor = '#8b6f47',
+		floorColor = '#006f47',
+		getSpawn,
+		children
+	}: Props = $props();
 
 	const FOLLOW_OFFSET = { x: 0, y: 12, z: 10 };
 	let player = $state<Player | undefined>(undefined);
@@ -31,6 +38,6 @@
 <T.DirectionalLight position={[5, 10, 5]} intensity={1} castShadow />
 
 <Walls {size} color={wallColor} colorFoor={floorColor} />
-<Player bind:this={player} />
+<Player bind:this={player} {getSpawn} />
 
 {@render children({ getPlayerPos })}
